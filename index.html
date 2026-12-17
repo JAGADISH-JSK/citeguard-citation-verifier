@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CiteGuard · Citation verifier</title>
+    <script>
+      try {
+        if (localStorage.getItem("citeguard-theme") === "light") {
+          document.documentElement.dataset.theme = "light"
+        }
+      } catch { /* Keep the dark default when storage is disabled. */ }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

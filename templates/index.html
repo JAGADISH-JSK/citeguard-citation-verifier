@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CiteGuard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f4ee; color: #182b26; font: 16px/1.6 system-ui, sans-serif; }
+    header { background: #18382e; color: #fcfbf4; padding: 2.8rem max(1.25rem, calc((100% - 760px)/2)); }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.12; }
+    h1 { margin: 0; font-size: clamp(2.8rem, 8vw, 5rem); letter-spacing: -.05em; }
+    header p { margin-bottom: 0; color: #d9ece1; }
+    main { max-width: 800px; padding: 1.75rem 1.25rem 4rem; margin: auto; }
+    form, .results { padding: clamp(1.1rem, 4vw, 2rem); background: #fff; border: 1px solid #d4ded6; border-radius: 12px; }
+    label { display: block; font-weight: 700; margin-bottom: .35rem; }
+    textarea, input { width: 100%; font: inherit; }
+    textarea { resize: vertical; min-height: 6.5rem; padding: .75rem; border: 1px solid #9eafa3; border-radius: 6px; }
+    input { margin-bottom: 1.2rem; }
+    input::file-selector-button { padding: .5rem .75rem; font: inherit; }
+    button { background: #235642; border: 0; color: white; padding: .65rem 1.1rem; border-radius: 6px; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .75; cursor: wait; }
+    .muted { color: #4c6156; overflow-wrap: anywhere; }
+    .error { color: #8a231e; }
+    .results { margin-top: 1.25rem; }
+    h2 { margin: 0; font-size: 2rem; }
+    ol { padding-left: 1.4rem; }
+    li { padding: .8rem 0; border-top: 1px solid #d4ded6; }
+    blockquote { margin: .45rem 0; padding-left: .8rem; border-left: 3px solid #96b9a4; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CiteGuard</h1>
+    <p>Verify a claim against its cited paper and see the evidence.</p>
+  </header>
+  <main>
+    <form method="post" enctype="multipart/form-data">
+      <label for="claim">Claim</label>
+      <textarea id="claim" name="claim" maxlength="1000" required placeholder="Paste a statement you want to verify">{{ claim or '' }}</textarea>
+      <label for="source">Cited paper (PDF)</label>
+      <input id="source" name="source" type="file" accept="application/pdf,.pdf" required>
+      <button type="submit">Verify claim</button>
+      <span id="progress" role="status"></span>
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    </form>
+    {% if verdict %}
+    <section class="results" aria-labelledby="verdict">
+      <h2 id="verdict">{{ verdict }}</h2>
+      <p class="muted">{{ filename }} · PDF page numbers</p>
+      <ol>
+        {% for item in evidence %}
+        <li>
+          <strong>Page {{ item.passage.page }}</strong>
+          <span class="muted"> · {{ item.label }} · model score {{ '%.0f'|format(item.score * 100) }}%</span>
+          <blockquote>{{ item.passage.text }}</blockquote>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+  </main>
+  <script>
+    window.addEventListener("pageshow", () => {
+      document.querySelector("button").disabled = false;
+      document.getElementById("progress").textContent = "";
+    });
+    document.querySelector("form").addEventListener("submit", () => {
+      document.querySelector("button").disabled = true;
+      document.getElementById("progress").textContent = "Checking the cited paper…";
+    });
+  </script>
+</body>
+</html>
