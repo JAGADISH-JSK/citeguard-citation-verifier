@@ -135,11 +135,6 @@ citeguard/
 - [ ] Larger evaluation on benchmark citation datasets
 - [ ] Deployment
 
-## 🤝 Contributing
-
-1. Fork the repo and create a branch: `git checkout -b feature/your-feature`
-2. Commit your changes: `git commit -m "Add your feature"`
-3. Push and open a Pull Request
 
 ## 📄 License
 
