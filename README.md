@@ -142,6 +142,3 @@ Distributed under the MIT License. See `LICENSE` for details.
 
 ---
 
-<div align="center">
-Built at RV University, Bengaluru · If CiteGuard helps you, give it a ⭐
-</div>
